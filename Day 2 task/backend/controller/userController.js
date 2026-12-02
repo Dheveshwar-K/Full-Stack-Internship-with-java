@@ -1,48 +1,69 @@
+//javascript 
 import User from '../model/user.js' 
 
-export const getUsers=async(req,res)=>{
-    const users=await User.findAll(); 
-    res.json(users); 
-} 
-// add student 
-export const addUser=async(req,res)=>{
-    const user=await  User.insertOne(req.body); 
-    res.status(200).json(user); 
+//Get All Users ... 
+export const getUsers=async(req,res)=>{ 
+    try{
+    const users=await User.find(); 
+    res.status(200).json(users);} 
+    catch(err){
+        res.status(500).json({message:err.message}); 
+    }
 } 
 
-// get One Student 
-export const getUser=async(req,res)=>{
-    const  user=await  User.findById(req.params.id); 
+//POST- add user 
+export const addUser=async(req,res)=>{ 
+    try{
+    const user=await User.create(req.body); 
+    res.status(201).json(user);} 
+    catch(err){
+        res.status(400).json({message:err.message}); 
+    }
+} 
+
+//GET- get One User 
+export const getUser=async(req,res)=>{ 
+    try{
+    const user=await User.findById(req.params.id); 
     if(!user){
         return res.status(404).json({
-            "message":" User Not Found ... " 
+            "message":"User Not Found ... " 
         })
     }
-    res.status(200).json(user); 
+    res.status(200).json(user);} 
+    catch(err){
+        res.status(500).json({message:err.message}); 
+    }
 } 
 // Update 
-export const updateUser=async(req,res)=>{
-    const  user=await  User.findByIdAndUpdate(
-        req.params.id 
+export const updateUser=async(req,res)=>{ 
+    try{
+    const user=await User.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        {new:true,runValidators:true}
     )
     if(!user){
         return res.status(404).json({
-            "message":" User not found"
+            "message":"user not found"
         })
     }
-    res.status(201).json(user); 
+    res.status(200).json(user);}
+    catch(err){res.status(400).json({message:err.message});}
 }
 // Delete 
-export const deleteUser=async(req,res)=>{
-    const  user=await User.findByIdAndDelete(
+export const deleteUser=async(req,res)=>{ 
+    try{
+    const user=await User.findByIdAndDelete(
         req.params.id
     )
     if(!user){
         return res.status(404).json({
-            "message":" User not found"
+            "message":"user not found"
         })
     }
     res.status(200).json({
-        "message":" User deleted successfully"
-    }); 
-} 
+        "message":"user deleted successfully"
+    });} 
+    catch(err){res.status(400).json({message:err.message});}
+}

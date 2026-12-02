@@ -10,8 +10,8 @@ from "../controller/userController.js"; // if space given and written means erro
 import validateSchema from "../middleware/validateSchema.js"; 
 const router=express.Router(); 
 router.get("/",getUsers);
-router.post("/",validateSchema,addUser); 
+router.post("/",addUser); 
 router.get("/:id",getUser); // Get single student details ... 
-router.put("/:id",validateSchema,updateUser);
+router.put("/:id",updateUser);
 router.delete("/:id",deleteUser);
 export default router; 
