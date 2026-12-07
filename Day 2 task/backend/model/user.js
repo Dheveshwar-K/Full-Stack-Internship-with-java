@@ -17,7 +17,24 @@ const userSchema=new mongoose.Schema({
         min:18,
         max:50,
         required:true
-    } 
+    },
+    imageUrl:{
+        type:String,
+        default:"" 
+    }, 
+    imagePublicId:{
+        type:String,
+        default:""
+    },
+    password:{
+        type:String,
+        required:true
+    },
+    role:{
+        type:String,
+        enum:["admin","user"],
+        default:"user"
+    }
 }) 
 const User=mongoose.model("User",userSchema); 
-export default User;
+export default User; 
