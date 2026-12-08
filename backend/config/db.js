@@ -8,7 +8,6 @@ async function connectDB(){
     catch(error){
         console.log("DataBase connection failed ... "); 
         console.log(error.message); 
-        process.exit(1);
     }
 } 
 export default connectDB; 

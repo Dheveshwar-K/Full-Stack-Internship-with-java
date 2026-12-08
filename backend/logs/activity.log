@@ -1,0 +1,6 @@
+{"level":"info","message":"All users fetched","timestamp":"2026-12-08T12:30:39.946Z"}
+{"level":"info","message":"User Added","timestamp":"2026-12-08T12:30:40.250Z","userId":"6b17f870f42076e329009e25"}
+{"level":"info","message":"User Added","timestamp":"2026-12-08T12:30:40.514Z","userId":"6b17f870f42076e329009e26"}
+{"level":"info","message":"User Updated","timestamp":"2026-12-08T12:30:40.709Z","userId":"6b17f870f42076e329009e26"}
+{"level":"info","message":"User Added","timestamp":"2026-12-08T12:30:40.970Z","userId":"6b17f870f42076e329009e27"}
+{"level":"info","message":"User Deleted","timestamp":"2026-12-08T12:30:41.139Z","userId":"6b17f870f42076e329009e27"}
